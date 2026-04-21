@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Images Gallery</title>
+    <style>
+        /* --- CSS ตาม Workshop หน้า 6, 7, 8 --- */
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            color: #e67e22; /* สีส้มตามตัวอย่างคำว่า ผลลัพธ์ */
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* การจัดวางแกลเลอรีแบบ Grid (หน้า 7) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-gap: 5px; /* ลดช่องว่างให้ภาพดูชิดกันเหมือนในผลลัพธ์ */
+            padding: 0 10px;
+        }
+
+        /* คอนเทนเนอร์และรูปภาพ (หน้า 8) */
+        .img-container {
+            overflow: hidden;
+            height: 300px;
+            background-color: #eee;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .img-container img:hover {
+            opacity: 0.8;
+        }
+
+        /* --- ส่วนของ Modal (หน้า 12, 13, 15) --- */
+        .modal {
+            background: rgba(0, 0, 0, 0.85); /* พื้นหลังมืดสนิทเพื่อให้ภาพเด่น */
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+            z-index: 9999;
+        }
+
+        /* สไตล์ของรูปภาพขนาดใหญ่ (หน้า 13) */
+        .full-image {
+            position: absolute;
+            height: 80%;
+            max-width: 90%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            transition: all 0.3s ease-in-out;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* เมื่อเปิด Modal (หน้า 15) */
+        .modal.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal.open .full-image {
+            transform: translate(-50%, -50%) scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ผลลัพธ์</h1>
+        <p>Lab 4: สร้างเว็บแอปพลิเคชันด้วย JavaScript</p>
+    </header>
+
+    <!-- ส่วนแกลเลอรี (หน้า 2, 3) -->
+    <section class="gallery">
+        <div class="img-container">
+            <img src="foods-images/full/1.jpg" alt="1">
+        </div>
+        <div class="img-container">
+            <img src="foods-images/full/2.jpg" alt="2">
+        </div>
+        <div class="img-container">
+            <img src="foods-images/full/3.jpg" alt="3">
+        </div>
+        <div class="img-container">
+            <img src="foods-images/full/4.jpg" alt="4">
+        </div>
+        <div class="img-container">
+            <img src="foods-images/full/5.jpg" alt="5">
+        </div>
+        <div class="img-container">
+            <img src="foods-images/full/6.jpg" alt="6">
+        </div>
+        <div class="img-container">
+            <img src="foods-images/full/7.jpg" alt="7">
+        </div>
+        <div class="img-container">
+            <img src="foods-images/full/8.jpg" alt="8">
+        </div>
+    </section>
+
+    <!-- Modal (หน้า 10) -->
+    <div class="modal">
+        <img src="" alt="" class="full-image">
+    </div>
+
+    <script>
+        /* --- JavaScript ตาม Workshop หน้า 11, 14 --- */
+        const fullImg = document.querySelector(".full-image");
+        const smallImg = document.querySelectorAll(".gallery img");
+        const modal = document.querySelector(".modal");
+
+        // การเปิด Modal (หน้า 11)
+        smallImg.forEach(img => {
+            img.addEventListener("click", () => {
+                const fullsize = img.getAttribute("alt");
+                
+                // จำลอง path ตาม Lab: foods-images/full/${fullsize}.jpg
+                // ในตัวอย่างนี้เราใช้การขยายขนาดรูปจาก Unsplash เพื่อพรีวิวผลลัพธ์
+                const path = img.src.replace('w=600', 'w=1200'); 
+                
+                fullImg.src = path;
+                modal.classList.add("open");
+            });
+        });
+
+        // การปิด Modal (หน้า 14)
+        modal.addEventListener("click", (e) => {
+            if (e.target.classList.contains("modal")) {
+                modal.classList.remove("open");
+                fullImg.src = ""; // เคลียร์รูปภาพเมื่อปิด
+            }
+        });
+    </script>
+</body>
+</html>
